@@ -1,0 +1,1003 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shalwar Qameez Market Ledger — Pakistan Menswear Competitor Study</title>
+<style>
+  :root{
+    --paper: #E7E0D0;
+    --paper-card: #F6F1E4;
+    --ink: #2B241C;
+    --ink-soft: #5B5145;
+    --line: #C9BEA6;
+    --maroon: #6E2438;
+    --maroon-deep: #4E1727;
+    --brass: #A07A2E;
+    --olive: #4B5A38;
+    --white: #FBF9F3;
+    --tag-direct: #6E2438;
+    --tag-indirect: #4B5A38;
+    --tag-aspirational: #A07A2E;
+    --tag-digital: #33566B;
+    --radius: 3px;
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --mono: "IBM Plex Mono", "Courier New", monospace;
+    --sans: "IBM Plex Sans", Arial, sans-serif;
+  }
+
+  @font-face {
+    font-family: "Source Serif 4";
+    src: local("Georgia");
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--paper);
+    background-image:
+      repeating-linear-gradient(0deg, rgba(43,36,28,0.025) 0px, rgba(43,36,28,0.025) 1px, transparent 1px, transparent 3px);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a{ color: inherit; }
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    position: sticky;
+    top:0;
+    z-index: 50;
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 1.25rem;
+    background: var(--ink);
+    color: var(--white);
+  }
+  .brandmark{
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.05rem;
+    letter-spacing: 0.01em;
+    display:flex;
+    align-items:baseline;
+    gap:0.5rem;
+  }
+  .brandmark small{
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    color: #C9A94A;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .topnav{ display:flex; gap: 0.4rem; }
+  .topnav button{
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: transparent;
+    border: 1px solid rgba(251,249,243,0.35);
+    color: var(--white);
+    padding: 0.45rem 0.75rem;
+    border-radius: var(--radius);
+    cursor:pointer;
+  }
+  .topnav button.active{
+    background: #C9A94A;
+    border-color: #C9A94A;
+    color: var(--ink);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding: 2.6rem 1.25rem 1.4rem;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+  .eyebrow{
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--maroon);
+    margin: 0 0 0.6rem;
+  }
+  .hero h1{
+    font-family: var(--serif);
+    font-size: clamp(1.7rem, 4.6vw, 2.7rem);
+    line-height: 1.12;
+    margin: 0 0 0.75rem;
+    max-width: 18ch;
+  }
+  .hero p{
+    max-width: 62ch;
+    color: var(--ink-soft);
+    font-size: 0.98rem;
+    margin: 0 0 0.4rem;
+  }
+  .hero .stamp{
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+    margin-top: 1rem;
+    padding-top: 0.9rem;
+    border-top: 1px dashed var(--line);
+    display:flex;
+    flex-wrap:wrap;
+    gap: 1.4rem;
+  }
+  .hero .stamp b{ color: var(--ink); }
+
+  /* ---------- Filters ---------- */
+  .filters{
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+    display:flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.2rem;
+  }
+  .chip{
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0.4rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--paper-card);
+    cursor: pointer;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  .chip[data-active="true"]{
+    background: var(--ink);
+    color: var(--white);
+    border-color: var(--ink);
+  }
+  .chip .dot{
+    display:inline-block;
+    width:7px; height:7px;
+    border-radius: 50%;
+    margin-right: 0.4rem;
+    vertical-align: middle;
+  }
+
+  /* ---------- Section wrap ---------- */
+  section.view{
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 1.25rem 3rem;
+  }
+  .view[hidden]{ display:none; }
+
+  .section-head{
+    display:flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.2rem;
+  }
+  .section-head h2{
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    margin: 0;
+  }
+  .section-head .count{
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- Card grid ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+    gap: 1rem;
+  }
+
+  .card{
+    position: relative;
+    background: var(--paper-card);
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.1rem 1rem;
+    display:flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+  .card::before{
+    /* tag hole */
+    content:"";
+    position:absolute;
+    top: 0.85rem;
+    right: 0.85rem;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 1px solid var(--line);
+  }
+  .card .tier{
+    align-self: flex-start;
+    font-family: var(--mono);
+    font-size: 0.63rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.18rem 0.5rem;
+    border-radius: 20px;
+    color: var(--white);
+  }
+  .card h3{
+    font-family: var(--serif);
+    font-size: 1.18rem;
+    margin: 0.1rem 0 0;
+    padding-right: 1.1rem;
+  }
+  .card .role{
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .card .pricebit{
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 0.45rem 0.55rem;
+    margin-top: 0.15rem;
+  }
+  .card .pricebit span{ color: var(--ink-soft); }
+  .card .actions{
+    margin-top: 0.5rem;
+    display:flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .btn{
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: var(--radius);
+    padding: 0.5rem 0.65rem;
+    border: 1px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    flex: 1 1 auto;
+    text-align:center;
+  }
+  .btn.primary{
+    background: var(--ink);
+    color: var(--white);
+  }
+  .btn.disabled{
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  .btn:hover{
+    background: var(--maroon);
+    border-color: var(--maroon);
+    color: var(--white);
+  }
+  .btn.primary:hover{
+    background: var(--maroon-deep);
+    border-color: var(--maroon-deep);
+  }
+
+  /* ---------- Comparison table ---------- */
+  .table-wrap{
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--paper-card);
+  }
+  table{
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 880px;
+    font-size: 0.82rem;
+  }
+  thead th{
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: left;
+    background: var(--ink);
+    color: var(--white);
+    padding: 0.65rem 0.7rem;
+    position: sticky;
+    top: 0;
+  }
+  tbody td{
+    padding: 0.6rem 0.7rem;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even){ background: rgba(43,36,28,0.03); }
+  td.name-cell{
+    font-family: var(--serif);
+    font-weight: 600;
+    position: sticky;
+    left: 0;
+    background: var(--paper-card);
+    min-width: 150px;
+  }
+  tbody tr:nth-child(even) td.name-cell{ background: #EFE9D8; }
+  td.mono{ font-family: var(--mono); font-size: 0.78rem; white-space: nowrap; }
+  .group-tag{
+    display:inline-block;
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.1rem 0.4rem;
+    border-radius: 20px;
+    color: var(--white);
+    margin-top: 0.2rem;
+  }
+
+  .note{
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    margin-top: 0.8rem;
+    font-family: var(--mono);
+  }
+
+  /* ---------- Modal ---------- */
+  .overlay{
+    position: fixed;
+    inset:0;
+    background: rgba(20,16,11,0.55);
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    z-index: 100;
+    opacity:0;
+    pointer-events:none;
+    transition: opacity 0.18s ease;
+  }
+  .overlay[data-open="true"]{
+    opacity:1;
+    pointer-events:auto;
+  }
+  .modal{
+    background: var(--white);
+    width: 100%;
+    max-width: 640px;
+    max-height: 88vh;
+    overflow-y: auto;
+    border-radius: 10px 10px 0 0;
+    padding: 1.5rem 1.5rem 2rem;
+    transform: translateY(16px);
+    transition: transform 0.18s ease;
+  }
+  .overlay[data-open="true"] .modal{ transform: translateY(0); }
+  @media (min-width: 720px){
+    .overlay{ align-items:center; }
+    .modal{ border-radius: 10px; max-height: 84vh; }
+  }
+  .modal-top{
+    display:flex;
+    justify-content: space-between;
+    align-items:flex-start;
+    gap:1rem;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 0.8rem;
+    margin-bottom: 0.9rem;
+  }
+  .modal-top h2{
+    font-family: var(--serif);
+    font-size: 1.45rem;
+    margin: 0 0 0.2rem;
+  }
+  .modal-top .role{ color: var(--ink-soft); font-size: 0.9rem; margin:0; }
+  .modal-close{
+    background: var(--ink);
+    color: var(--white);
+    border: none;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    font-size: 1rem;
+    cursor: pointer;
+    flex-shrink:0;
+  }
+  .modal .actions{ display:flex; gap:0.5rem; margin-bottom: 1.1rem; }
+  .modal dl{
+    display:grid;
+    grid-template-columns: 100px 1fr;
+    gap: 0.55rem 0.8rem;
+    margin: 0 0 1.1rem;
+    font-size: 0.88rem;
+  }
+  .modal dt{
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--brass);
+    padding-top: 0.15rem;
+  }
+  .modal dd{ margin:0; }
+  .modal .block{
+    margin-bottom: 1rem;
+  }
+  .modal .block h4{
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--maroon);
+    margin: 0 0 0.35rem;
+    border-bottom: 1px dashed var(--line);
+    padding-bottom: 0.3rem;
+  }
+  .modal .block p{ margin: 0; font-size: 0.9rem; }
+
+  footer{
+    text-align:center;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--ink-soft);
+    padding: 2rem 1rem 3rem;
+  }
+
+  @media (max-width: 480px){
+    .modal dl{ grid-template-columns: 84px 1fr; font-size: 0.84rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brandmark"><small>Menswear Study · PK</small></div>
+  <div class="topnav">
+    <button data-nav="brands" class="active">Brands</button>
+    <button data-nav="compare">Compare</button>
+  </div>
+</div>
+
+<div class="hero">
+  <p class="eyebrow">Competitor field study — 20 Aug 2026</p>
+  <h1>Pakistan men's shalwar qameez, mapped brand by brand.</h1>
+  <p>Seventeen brands across mass retail, fabric specialists, premium menswear and luxury benchmarks — with quick links to each brand's site and Instagram, and a full profile card for every name.</p>
+  <div class="stamp">
+    <span><b>18</b> brands tracked</span>
+    <span><b>4</b> market tiers</span>
+    <span>Prices in <b>PKR</b> list price</span>
+  </div>
+</div>
+
+<div class="filters" id="filters"></div>
+
+<section class="view" id="view-brands">
+  <div class="section-head">
+    <h2>All brands</h2>
+    <span class="count" id="brand-count"></span>
+  </div>
+  <div class="grid" id="brand-grid"></div>
+</section>
+
+<section class="view" id="view-compare" hidden>
+  <div class="section-head">
+    <h2>Full comparison</h2>
+    <span class="count">18 brands · scroll sideways on small screens</span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Brand</th>
+          <th>Offering</th>
+          <th>Unstitched (PKR)</th>
+          <th>RTW / stitched (PKR)</th>
+          <th>Premium / formal (PKR)</th>
+          <th>Strategic role</th>
+        </tr>
+      </thead>
+      <tbody id="compare-body"></tbody>
+    </table>
+  </div>
+  <p class="note">Prices reflect visible list prices or ranges at research time; temporary sale prices are excluded from positioning. "—" means the category isn't a meaningful part of the brand's current offering.</p>
+</section>
+
+<footer>Compiled from independently gathered brand research · 20 August 2026</footer>
+
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal-content"></div>
+</div>
+
+<script>
+const GROUPS = {
+  direct: { label: "Direct", color: "var(--tag-direct)" },
+  indirect: { label: "Fabric-led / Indirect", color: "var(--tag-indirect)" },
+  aspirational: { label: "Aspirational / Benchmark", color: "var(--tag-aspirational)" },
+  digital: { label: "Emerging Digital", color: "var(--tag-digital)" }
+};
+
+const BRANDS = [
+  {
+    name: "J. (Junaid Jamshed)", group: "direct",
+    website: "https://www.junaidjamshed.com/", instagram: "https://www.instagram.com/junaidjamshed/",
+    position: "Mid-range / premium mass", role: "Strongest cultural / mass benchmark",
+    offering: "Both", unstitched: "3,990–9,000+", rtw: "7,000–15,000+", premium: "15,000–45,000+",
+    founded: "2002, by Junaid Jamshed", audience: "Broad Pakistani and overseas Muslim market; young adults through mature family buyers.",
+    products: "Unstitched cotton/blended fabric, RTW shalwar qameez, kurtas, waistcoats, prayerwear, groom wear, fragrances and accessories.",
+    fabrics: "Cotton, blended wash-and-wear, jacquard/textured fabric, seasonal winter blends.",
+    style: "Conservative, culturally familiar and modest; regular fits, band and shirt collars, plain and lightly embroidered designs.",
+    strengths: "Recognition, trust, retail footprint, breadth and cultural legitimacy.",
+    weaknesses: "Very broad catalogue, inconsistent differentiation between core suits, discount dependence and reported service inconsistencies.",
+    gap: "Premium customers lack a tightly curated, fit-led purchasing experience.",
+    lesson: "Build cultural trust like J., but simplify the assortment and provide more dependable quality control."
+  },
+  {
+    name: "Gul Ahmed Ideas", group: "direct",
+    website: "https://www.gulahmedshop.com/", instagram: "https://www.instagram.com/gulahmedfashion/",
+    position: "Mid-range to premium fabric", role: "Textile heritage and fabric breadth",
+    offering: "Both", unstitched: "4,000–12,000 (luxury to 40,000+)", rtw: "7,000–14,000", premium: "15,000–42,000+",
+    founded: "Gul Ahmed Textile Mills incorporated 1953; Ideas retail launched 2003.", audience: "Fabric-conscious mass and upper-middle-income families.",
+    products: "Men's unstitched fabric, stitched shalwar qameez, kurtas and accessories.",
+    fabrics: "Cotton, boski, latha, blended fabric, wash-and-wear and premium gift-box cotton.",
+    style: "Textile-first, mostly understated solids, neutrals and deep masculine shades.",
+    strengths: "Vertical textile expertise, fabric range, widespread trust and international commerce.",
+    weaknesses: "Men's presentation can feel secondary to the larger women/home business.",
+    gap: "Men-specific storytelling, advanced fit guidance and premium fabric education.",
+    lesson: "Textile credibility matters, but a new brand should make men — not the overall textile corporation — the hero."
+  },
+  {
+    name: "Bonanza Satrangi", group: "direct",
+    website: "https://bonanzasatrangi.com/", instagram: "https://www.instagram.com/bonanzasatrangi/",
+    position: "Affordable / mid-range", role: "Promotion-led volume competitor",
+    offering: "Both", unstitched: "4,390–6,790", rtw: "7,490–9,890", premium: "10,000–20,000 (est.)",
+    founded: "Origins commonly dated to 1976 (founder details unconfirmed).", audience: "Price-conscious middle and upper-middle-income buyers.",
+    products: "RTW shalwar suits, kurta-trouser, kurtas, waistcoats and unstitched men's fabric.",
+    fabrics: "Cotton, blended wash-and-wear, voile, khaddar, cambric and jacquard.",
+    style: "Accessible solids and conservative seasonal shades; shirt and band collars, regular fits, XS–XXL coverage.",
+    strengths: "Clear price-value equation, broad distribution, both stitched and unstitched.",
+    weaknesses: "Continuous sales can weaken premium perception; designs and imagery can become repetitive.",
+    gap: "Fabric provenance, fit personalization and elevated packaging.",
+    lesson: "Maintain a clear entry ladder, but protect premium credibility by avoiding permanent discounting."
+  },
+  {
+    name: "Alkaram Studio", group: "direct",
+    website: "https://www.alkaramstudio.com/", instagram: "https://www.instagram.com/alkaramstudio/",
+    position: "Affordable / mid-range", role: "Textile-backed comfort positioning",
+    offering: "Both", unstitched: "≈3,000–7,000", rtw: "7,000–9,000", premium: "10,000–18,000 (est.)",
+    founded: "Alkaram Textile Mills founded 1986 by Fawad Anwer; Studio retail launched 2010.", audience: "Middle-income family shoppers seeking established textile quality.",
+    products: "Men's unstitched fabric, RTW kameez-shalwar and kurtas.",
+    fabrics: "Cotton and blended/wash-and-wear with comfort-led summer ranges.",
+    style: "Simple and wearable — navy, black, white, beige, brown, grey and seasonal muted shades.",
+    strengths: "Manufacturing foundation, affordability and recognition.",
+    weaknesses: "Men's identity remains less distinct than specialist menswear competitors.",
+    gap: "Technical fit, visible craftsmanship and premium men-only retail experience.",
+    lesson: "Comfort is persuasive, but it should be proven through fabric specifications, construction and fit."
+  },
+  {
+    name: "edenrobe", group: "direct",
+    website: "https://edenrobe.com/", instagram: "https://www.instagram.com/edenrobe/",
+    position: "Mid-range", role: "Family retail and tailored-fit RTW",
+    offering: "Both", unstitched: "≈4,990–7,000", rtw: "9,990–11,000", premium: "12,000–20,000 (est.)",
+    founded: "Founder details not publicly verified.", audience: "Middle and upper-middle-income family consumers.",
+    products: "Unstitched fabric, tailored and regular-fit shalwar kameez, kurtas, waistcoats and fragrances.",
+    fabrics: "Cotton, wash-and-wear, khaddar, boski, Ayudia, dobby, blended fabric and viscose.",
+    style: "Slightly more fashion-conscious than fabric-only labels; tailored-fit options and subtle texture.",
+    strengths: "Good intersection of modern fit, family retail reach and complete men's wardrobe.",
+    weaknesses: "Deep markdowns and sold-out options can make pricing and availability feel inconsistent.",
+    gap: "More permanent core styles, fit consistency and better inventory continuity.",
+    lesson: "Tailored fits are attractive, but evergreen products must stay available."
+  },
+  {
+    name: "Cambridge / Mashriq", group: "direct",
+    website: "https://www.cambridge.com.pk/", instagram: "https://www.instagram.com/cambridgepakistan/",
+    position: "Premium", role: "Office-to-occasion menswear",
+    offering: "Both", unstitched: "≈5,000–15,000+", rtw: "≈9,000–20,000+", premium: "20,000–40,000+ (est.)",
+    founded: "Not confidently verified.", audience: "Urban professionals and upper-middle-income men.",
+    products: "Mashriq shalwar kameez, unstitched fabric, kurtas, waistcoats, Western formalwear and smart casual clothing.",
+    fabrics: "Cotton, boski, blended wash-and-wear, textured/fancy fabric and winter materials.",
+    style: "Polished office-to-Eid menswear; regular and structured fits, clean collars, restrained embellishment.",
+    strengths: "Strong male identity, office credibility and wardrobe breadth.",
+    weaknesses: "Sub-brand/navigation complexity and less transparent premium fabric storytelling.",
+    gap: "A clearer made-to-measure journey and easier comparison between fabric grades.",
+    lesson: "Position shalwar qameez as a professional wardrobe essential, not only an Eid product."
+  },
+  {
+    name: "Dynasty Fabrics", group: "direct",
+    website: "https://www.dynastyfabrics.com/", instagram: "https://www.instagram.com/dynastyfabrics/",
+    position: "Mid-range / premium", role: "Men-specific fabric authority",
+    offering: "Both", unstitched: "≈4,000–16,500 (prestige to 42,000)", rtw: "6,600–9,000+", premium: "15,000–42,000",
+    founded: "Secondary data suggests 1965 (unconfirmed).", audience: "Men who understand fabric tiers and prefer traditional tailoring.",
+    products: "Unstitched fabric, RTW shalwar kameez, kurtas, festive pieces, blazers and fragrances.",
+    fabrics: "Wash-and-wear, cotton, khaddar, blended fabric and higher-priced specialty qualities.",
+    style: "Traditional, mature and understated; deep neutrals and seasonal earth tones.",
+    strengths: "Men-specific fabric heritage, broad quality ladder and strong unstitched credentials.",
+    weaknesses: "Digital presentation is less contemporary than newer lifestyle brands.",
+    gap: "Better editorial design, fabric comparison, fit services and younger-customer acquisition.",
+    lesson: "Fabric-tier architecture works, but technical heritage should be translated into modern visual language."
+  },
+  {
+    name: "Diners", group: "direct",
+    website: "https://diners.com.pk/", instagram: "https://www.instagram.com/dinersofficial/",
+    position: "Affordable / mid-range", role: "Accessible nationwide menswear",
+    offering: "Mainly RTW", unstitched: "Limited / not core", rtw: "6,000–12,290", premium: "12,000–20,000 (est.)",
+    founded: "Not verified.", audience: "Value-conscious men and family shoppers.",
+    products: "RTW shalwar kameez, formal ethnic wear, kurtas, waistcoats, boys' ethnic wear and Western menswear.",
+    fabrics: "Cotton and wash-and-wear/blended fabric.",
+    style: "Basic plain suits, accessible formalwear — white, black, cream, navy, green and grey.",
+    strengths: "Accessible pricing, complete men's range and physical recognition.",
+    weaknesses: "Promotional clutter and limited premium storytelling.",
+    gap: "Superior silhouettes, refined finishing, premium packaging and fabric traceability.",
+    lesson: "Diners establishes the market's value floor; a premium entrant must communicate why it costs more."
+  },
+  {
+    name: "Almirah", group: "direct",
+    website: "https://almirah.com.pk/", instagram: "https://www.instagram.com/almirahpk/",
+    position: "Mid-range / premium", role: "High-street fashion house tied to the J. group",
+    offering: "Mainly RTW", unstitched: "Limited / not core", rtw: "≈2,950–12,610", premium: "Embroidered/formal pieces 15,000–23,000+ (est.)",
+    founded: "Established 2012 as a High Street Fashion House under U & I Garments (Pvt.) Ltd., the parent group behind J. Junaid Jamshed.", audience: "Fashion-conscious middle to upper-middle-income men seeking eastern wear with modern styling.",
+    products: "Men's kameez shalwar, kurta-trousers, kurta, waistcoats and footwear, alongside a larger women's and fragrance business under the same house.",
+    fabrics: "Cotton and blended wash-and-wear basics through to embroidered, embellished formal fabrics.",
+    style: "Brand describes itself around \"elegant, classic and high quality\"; eastern silhouettes with contemporary detailing.",
+    strengths: "20+ outlets nationwide with international expansion (USA, Canada, UK, KSA, UAE), and infrastructure/credibility borrowed from the wider J./U & I Garments group.",
+    weaknesses: "Very frequent, deep discounting (35–60% off regularly seen) undercuts premium positioning; menswear is secondary to the brand's larger women's line.",
+    gap: "A menswear-first premium proposition with steadier pricing instead of a near-permanent sale cycle.",
+    lesson: "Group backing and retail scale build trust quickly, but constant markdowns are a warning sign for any brand trying to hold a premium price story."
+  },
+  {
+    name: "Khaadi (Men's)", group: "direct",
+    website: "https://pk.khaadi.com/", instagram: "https://www.instagram.com/khaadiofficial/",
+    position: "Mid-range", role: "Fabric-first lifestyle brand extending into menswear",
+    offering: "Both", unstitched: "≈1,950–7,000", rtw: "6,000–12,000 (est.)", premium: "12,000–20,000+ (est.)",
+    founded: "Khaadi founded 1998 by Shamoon Sultan; menswear is a smaller extension of the core women's/home business.", audience: "Fabric-conscious, design-aware middle and upper-middle-income buyers already loyal to the wider Khaadi brand.",
+    products: "Men's unstitched wash-and-wear and cotton suits, limited RTW kurta-shalwar and kameez shalwar pieces.",
+    fabrics: "Wash-and-wear, cotton, khaddar and seasonal blended fabric, largely mirroring Khaadi's womenswear fabric language.",
+    style: "Design-led prints and textures rather than heavy embroidery; understated masculine colourways drawn from the brand's broader aesthetic.",
+    strengths: "Strong overall brand recognition, retail footprint and design credibility carried over from Khaadi's flagship women's business.",
+    weaknesses: "Menswear is a clear secondary category with a much thinner catalogue, less frequent drops and lower in-store visibility than dedicated men's brands.",
+    gap: "A true men-first assortment, sizing depth and dedicated storytelling instead of a spillover collection.",
+    lesson: "Borrowed brand equity can open doors quickly, but menswear needs its own dedicated range to convert browsers into repeat buyers."
+  },
+  {
+    name: "Royal Tag", group: "direct",
+    website: "https://royaltag.com.pk/", instagram: "https://www.instagram.com/royaltagpk/",
+    position: "Mid-range / premium", role: "Formalwear-led menswear house with growing ethnic line",
+    offering: "Mainly RTW", unstitched: "Limited / not core", rtw: "≈8,000–18,000 (Tehwar shalwar kameez range)", premium: "18,000–30,000+ (est., formal suiting)",
+    founded: "Garments manufacturer operating 10+ years; positions itself as one of Pakistan's leading menswear brands with ~30+ branches nationwide.", audience: "Style-conscious working men buying formalwear, casualwear and occasion-led ethnic pieces from one destination.",
+    products: "Suits, dress shirts, casual shirts, ties, and a dedicated 'Tehwar' shalwar kameez and kurta line alongside waistcoats.",
+    fabrics: "Formal suiting fabric, cotton and wash-and-wear blends for the ethnic Tehwar range.",
+    style: "Polished, formal-leaning menswear identity; shalwar kameez positioned as one part of a broader smart wardrobe.",
+    strengths: "Large branch network, strong recognition as a men's formalwear specialist, and an ethnic line that benefits from that trust.",
+    weaknesses: "Shalwar kameez is not the brand's primary identity, so the range is narrower and less design-forward than dedicated ethnic specialists.",
+    gap: "A more expansive, design-led shalwar kameez assortment that matches the depth of its Western formalwear.",
+    lesson: "A trusted, men-only retail identity built on formalwear can be a springboard into ethnic wear, but the ethnic range needs its own investment to compete on design."
+  },
+  {
+    name: "Lawrencepur", group: "indirect",
+    website: "https://lawrencepur.com/", instagram: "https://www.instagram.com/lawrencepur/",
+    position: "Premium / luxury fabric", role: "Fabric heritage and tailoring",
+    offering: "Fabric, RTW, MTM", unstitched: "1,640–20,594+", rtw: "≈15,000–33,000+ (est.)", premium: "MTM / pure wool higher",
+    founded: "Lawrencepur Woolen and Textile Mills began 1954.", audience: "Affluent professionals, fabric connoisseurs and bespoke clients.",
+    products: "Shalwar qameez fabric, suiting, shirting, RTW, jackets and made-to-measure.",
+    fabrics: "Egyptian cotton, wash-and-wear, wool-rich, pure wool, tropical blends and winter fabric.",
+    style: "Heritage, technical, restrained and masculine.",
+    strengths: "Fabric credibility, product depth and tailoring authority.",
+    weaknesses: "Some low starting prices complicate its \"luxury\" signal; interface is catalogue-heavy.",
+    gap: "Modern ethnic silhouettes and emotionally compelling digital storytelling.",
+    lesson: "Publish precise fabric composition and performance claims, but present them more simply."
+  },
+  {
+    name: "Grace Fabrics", group: "indirect",
+    website: "https://gracefabrics.com/", instagram: "https://www.instagram.com/gracefabricsinternational/",
+    position: "Premium fabric", role: "High-tier unstitched specialist",
+    offering: "Primarily unstitched", unstitched: "2,500–13,500+", rtw: "Limited / —", premium: "Boxed ranges 10,000+",
+    founded: "Not verified.", audience: "Men purchasing higher-grade unstitched fabric for personal tailoring or gifting.",
+    products: "Cotton, wash-and-wear and seasonal men's unstitched collections.",
+    fabrics: "Includes named lines such as Platinum Cotton (PKR 8,800) and Sizzler Cotton (PKR 10,000).",
+    style: "Dedicated summer, winter and Eid fabric collections; premium men's fabric specialist positioning.",
+    strengths: "Focused men's proposition and high-value boxed fabric potential.",
+    weaknesses: "Customer still has to source a reliable tailor; limited ownership of final fit.",
+    gap: "Integrated stitching, digital measurements and finished-garment guarantee.",
+    lesson: "Premium unstitched customers may be converted to a fabric-plus-stitching service."
+  },
+  {
+    name: "Vohra & Saigol Men", group: "indirect",
+    website: "https://www.vnscollection.com/pages/mens-collection", instagram: "https://www.instagram.com/vohraandsaigolmen/",
+    position: "Affordable / mid-range", role: "Value-oriented traditional retail",
+    offering: "Both", unstitched: "≈2,340–10,000+", rtw: "≈6,000–12,000", premium: "12,000+ (est.)",
+    founded: "Not reliably available.", audience: "Price-aware traditional menswear buyers.",
+    products: "Unstitched men's fabric, RTW shalwar kameez, suits and jackets.",
+    fabrics: "Classic colours and straightforward traditional tailoring.",
+    style: "Frequent sales, fabric demonstrations and traditional product videos.",
+    strengths: "Accessible price points and strong fabric-value messaging.",
+    weaknesses: "Premium credentials and digital consistency are weaker.",
+    gap: "Aspirational branding, refined photography and trustworthy standardized fitting.",
+    lesson: "A new premium brand should not compete on low price; it should compete on assurance and experience."
+  },
+  {
+    name: "Zeeshan Fabrics", group: "indirect",
+    website: "https://zeeshanfabricss.com/", instagram: "https://www.instagram.com/zeeshanfabrics/",
+    position: "Affordable / mid-range fabric", role: "Long-running men's fabric specialist",
+    offering: "Primarily unstitched", unstitched: "≈1,700–5,000 (sale pricing common)", rtw: "Limited / —", premium: "Boxed / suiting lines higher (est.)",
+    founded: "Trading since 1988.", audience: "Value- and quality-conscious men buying fabric for personal tailoring.",
+    products: "Men's unstitched wash-and-wear, soft cotton, bosky, khaddar, latha and suiting fabrics.",
+    fabrics: "Wash & wear, cotton, bosky, khaddar, latha and premium suiting materials.",
+    style: "No-frills, fabric-first presentation; heavy reliance on discount pricing and seasonal collections.",
+    strengths: "Long operating history, focused men's-only proposition and frequent, aggressively priced collections.",
+    weaknesses: "Reliant on near-constant sale pricing, limited RTW option and a less polished digital presence than newer competitors.",
+    gap: "Elevated brand storytelling, stitching/finishing services and a more premium packaging and photography standard.",
+    lesson: "Decades of men-only fabric focus builds trust, but without RTW and refined presentation it caps how premium the brand can feel."
+  },
+  {
+    name: "Bareeze Man", group: "aspirational",
+    website: "https://bareezeman.com/", instagram: "https://www.instagram.com/bareezeman/",
+    position: "Premium", role: "Embellished premium Eastern wear",
+    offering: "RTW / custom", unstitched: "Limited / not core", rtw: "≈18,500+", premium: "25,000–60,000+ (est.)",
+    founded: "Not verified separately from the broader Bareeze group.", audience: "Affluent urban men seeking refined Eastern occasion wear.",
+    products: "Premium RTW shalwar kameez, kurtas, waistcoats and custom tailoring.",
+    fabrics: "Richer textures, embroidered details and formal styling.",
+    style: "\"Classic subcontinental clothing re-engineered for the modern man\"; custom tailoring appointments advertised.",
+    strengths: "Premium visual identity and more distinctive Eastern detailing.",
+    weaknesses: "High entry price and narrower appeal for everyday wear.",
+    gap: "Premium minimalist daily shalwar qameez below designer-event pricing.",
+    lesson: "Create premium cues without making every product ceremonial."
+  },
+  {
+    name: "Amir Adnan", group: "aspirational",
+    website: "https://amiradnan.com/", instagram: "https://www.instagram.com/amiradnan/",
+    position: "Luxury", role: "Heritage luxury and groom wear",
+    offering: "RTW / MTO", unstitched: "—", rtw: "≈20,000–40,000", premium: "40,000–200,000+",
+    founded: "Designer Amir Adnan; established in the 1990s (exact year unconfirmed).", audience: "Affluent men, grooms and formal-event buyers.",
+    products: "Kameez shalwar, kurtas, waistcoats, prince coats, sherwanis, formal suits and accessories.",
+    fabrics: "Embroidered cotton/blends, silk-like formal materials and richly worked wedding fabrics.",
+    style: "One of Pakistan's best-known traditional luxury menswear names.",
+    strengths: "Heritage, occasion authority, craftsmanship and groom-wear credibility.",
+    weaknesses: "Less relevant to repeat everyday shalwar qameez purchases.",
+    gap: "Everyday luxury, easy replenishment and online measurement-led ordering.",
+    lesson: "Borrow luxury storytelling and craftsmanship, but design a more repeatable product business."
+  },
+  {
+    name: "Ismail Farid", group: "aspirational",
+    website: "https://www.ismailfarid.com/", instagram: "https://www.instagram.com/ismailfarid/",
+    position: "Premium / luxury", role: "Restrained designer menswear",
+    offering: "RTW / MTO", unstitched: "—", rtw: "≈12,500–30,000+", premium: "30,000–150,000+ (est.)",
+    founded: "Operating since 2005.", audience: "Affluent, fashion-aware urban men.",
+    products: "Kameez shalwar, kurtas, waistcoats, sherwanis and Western suits.",
+    fabrics: "Premium cotton with structured, restrained detailing.",
+    style: "Modern minimalism, premium cotton, structured regular collars and restrained branding/embroidery.",
+    strengths: "Clear men-only identity, restrained design and versatile formal/casual balance.",
+    weaknesses: "Smaller national reach than mass-market players.",
+    gap: "Scalable digital fitting and stronger nationwide accessibility.",
+    lesson: "A strong benchmark for understated premium styling."
+  },
+  {
+    name: "Republic by Omar Farooq", group: "aspirational",
+    website: "https://republicbespoke.com/", instagram: "https://www.instagram.com/republicbyomarfarooq/",
+    position: "Luxury / benchmark", role: "Couture, wedding and global prestige",
+    offering: "RTW / bespoke", unstitched: "—", rtw: "Premium; exact PKR varies", premium: "Often USD-priced; $270–$1,260+ visible",
+    founded: "Founder: Omar Farooq (exact year unconfirmed).", audience: "Luxury clients, grooms and internationally oriented Pakistani consumers.",
+    products: "Bespoke suits, shalwar kameez, kurtas, waistcoats, prince coats and sherwanis.",
+    fabrics: "Couture-level embroidery, strong styling, luxury evening wear.",
+    style: "Global editorial imagery; Pakistan and Dubai contact channels; international currencies.",
+    strengths: "Prestige, editorial execution and groom-wear authority.",
+    weaknesses: "Not a realistic everyday direct competitor.",
+    gap: "Accessible premium shalwar qameez with luxury-level service.",
+    lesson: "Use as a visual and service benchmark, not as an initial pricing benchmark."
+  },
+  {
+    name: "Mohtaram", group: "aspirational",
+    website: "https://mohtaram.com/en-pk", instagram: "https://www.instagram.com/mohtaramco/",
+    position: "Premium / contemporary", role: "Modern, editorial menswear",
+    offering: "RTW / MTO", unstitched: "Limited", rtw: "≈USD 77–90 for core sets", premium: "PKR 44,900–79,900+ for formal suits",
+    founded: "Not verified.", audience: "Younger affluent professionals and fashion-conscious men.",
+    products: "Pima-cotton shalwar kameez sets, kurtas, suits, tailoring and contemporary formalwear.",
+    fabrics: "Pima cotton with architectural, editorial construction.",
+    style: "Minimal, architectural and editorial; French cuffs, modern collars and tailored silhouettes.",
+    strengths: "Distinct contemporary identity and strong premium differentiation.",
+    weaknesses: "High pricing and narrower mass accessibility.",
+    gap: "More approachable contemporary RTW in the PKR 12,000–20,000 band.",
+    lesson: "Modern details such as French cuffs and cleaner silhouettes can justify premium positioning."
+  },
+  {
+    name: "Humayun Alamgir", group: "aspirational",
+    website: "https://humayunalamgir.com/", instagram: "https://www.instagram.com/humayunalamgirofficial/",
+    position: "Premium", role: "Designer-led modern shalwar kameez specialist",
+    offering: "RTW", unstitched: "—", rtw: "≈14,500–25,000 (core wash-and-wear and kurta-shalwar)", premium: "25,000–36,500+ (farshi shalwar, velvet and embellished pieces)",
+    founded: "Karachi-based menswear label under designer Humayun Alamgir.", audience: "Fashion-forward, younger-to-mid-career men wanting statement Eastern wear for weddings, Eid and formal occasions.",
+    products: "Shalwar kameez, kurta pajama, farshi shalwar, prince coats, waistcoats, sherwanis and going into shirts and fragrances.",
+    fabrics: "Egyptian cotton, wash-and-wear, jacquard, blended linen and velvet for winter/occasion pieces.",
+    style: "Straight-cut, slim-fit and relaxed silhouettes with modern collar and cuff detailing; described as blending heritage with contemporary streetwear influence.",
+    strengths: "Distinct designer identity, strong social/editorial presence and clear positioning around modernizing the shalwar kameez.",
+    weaknesses: "Premium pricing with limited unstitched or entry-level options narrows the addressable market.",
+    gap: "A more accessible diffusion line and clearer year-round core (non-occasion) offering.",
+    lesson: "A strong single-designer point of view on modernizing the shalwar kameez can command premium pricing, but needs a broader price ladder to scale beyond occasionwear."
+  },
+  {
+    name: "Roohini", group: "digital",
+    website: "", instagram: "https://www.instagram.com/roohini.pk/",
+    position: "Emerging / digital", role: "Instagram-first custom convenience",
+    offering: "Custom made-to-order", unstitched: "Fabric bundled into order", rtw: "Not consistently published", premium: "Quote-based",
+    founded: "Unavailable.", audience: "Digital customers wanting custom shalwar qameez without separately arranging fabric and stitching.",
+    products: "Custom-made men's shalwar qameez for Eid, weddings and other occasions; advertised Gold and Platinum package tiers.",
+    fabrics: "Customer-led tailoring with premium fabric and stitching claims.",
+    style: "Instagram, WhatsApp and direct messaging as the primary sales channel.",
+    strengths: "Convenience, customization and direct personal interaction.",
+    weaknesses: "Limited public price transparency, lower institutional trust and potentially difficult scaling.",
+    gap: "Formalized digital measurement, documented service guarantees and polished e-commerce.",
+    lesson: "Customers value \"fabric plus stitching in one place\"; a larger premium brand can professionalize this model."
+  },
+  {
+    name: "Or'h Wear", group: "digital",
+    website: "https://orhwear.com/", instagram: "https://www.instagram.com/orhwear/",
+    position: "Premium / emerging digital", role: "Content-driven online luxury menswear",
+    offering: "RTW", unstitched: "Limited / not core", rtw: "≈10,000–20,000 (est.)", premium: "20,000–35,000+ (est., embroidered/occasion pieces)",
+    founded: "Digitally native menswear brand; self-positioned as a leading luxury menswear label.", audience: "Online-first, style-aware men seeking modern, minimally embellished shalwar kameez and party wear.",
+    products: "Cotton shalwar kameez, embroidered party wear and other premium menswear essentials.",
+    fabrics: "Lightweight, breathable cotton and blended fabrics marketed around comfort and durability.",
+    style: "Tailored slim-fit and straight-cut silhouettes in neutral and soft tones (off-white, beige, charcoal, olive, navy) with minimal collar/cuff embroidery and statement buttons.",
+    strengths: "Strong content and SEO-driven marketing, a clearly articulated modern aesthetic, and an online-only, low-overhead model.",
+    weaknesses: "No physical retail footprint to build trust, and brand history/scale are largely unverified compared with established players.",
+    gap: "In-person trust-building (fittings, showrooms) and a track record long enough to match its editorial confidence.",
+    lesson: "A tightly defined aesthetic and strong content marketing can build a premium digital brand quickly, but online-only trust still has to be earned over time."
+  }
+];
+
+const grid = document.getElementById('brand-grid');
+const compareBody = document.getElementById('compare-body');
+const filtersEl = document.getElementById('filters');
+const brandCount = document.getElementById('brand-count');
+
+// Build filter chips
+let activeGroup = 'all';
+function renderFilters(){
+  const chips = [{ key:'all', label:'All brands', color:'var(--ink)' }].concat(
+    Object.entries(GROUPS).map(([key, g]) => ({ key, label: g.label, color: g.color }))
+  );
+  filtersEl.innerHTML = chips.map(c => `
+    <button class="chip" data-key="${c.key}" data-active="${c.key===activeGroup}">
+      <span class="dot" style="background:${c.color}"></span>${c.label}
+    </button>
+  `).join('');
+  filtersEl.querySelectorAll('.chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeGroup = btn.dataset.key;
+      renderFilters();
+      renderGrid();
+    });
+  });
+}
+
+function linkBtn(url, label){
+  if(!url){
+    return `<span class="btn disabled">${label}</span>`;
+  }
+  return `<a class="btn" href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+}
+
+function renderGrid(){
+  const list = activeGroup === 'all' ? BRANDS : BRANDS.filter(b => b.group === activeGroup);
+  brandCount.textContent = `${list.length} of ${BRANDS.length} shown`;
+  grid.innerHTML = list.map((b, idx) => {
+    const realIdx = BRANDS.indexOf(b);
+    const g = GROUPS[b.group];
+    return `
+    <article class="card">
+      <span class="tier" style="background:${g.color}">${g.label}</span>
+      <h3>${b.name}</h3>
+      <p class="role">${b.position}</p>
+      <div class="pricebit"><span>RTW:</span> PKR ${b.rtw}</div>
+      <div class="actions">
+        ${linkBtn(b.website, 'Website')}
+        ${linkBtn(b.instagram, 'Instagram')}
+        <button class="btn primary" data-detail="${realIdx}">Details</button>
+      </div>
+    </article>
+    `;
+  }).join('');
+
+  grid.querySelectorAll('[data-detail]').forEach(btn => {
+    btn.addEventListener('click', () => openModal(BRANDS[btn.dataset.detail]));
+  });
+}
+
+function renderCompare(){
+  compareBody.innerHTML = BRANDS.map(b => {
+    const g = GROUPS[b.group];
+    return `
+    <tr>
+      <td class="name-cell">${b.name}<br><span class="group-tag" style="background:${g.color}">${g.label}</span></td>
+      <td>${b.offering}</td>
+      <td class="mono">${b.unstitched}</td>
+      <td class="mono">${b.rtw}</td>
+      <td class="mono">${b.premium}</td>
+      <td>${b.role}</td>
+    </tr>
+    `;
+  }).join('');
+}
+
+// Modal
+const overlay = document.getElementById('overlay');
+const modalContent = document.getElementById('modal-content');
+
+function openModal(b){
+  const g = GROUPS[b.group];
+  modalContent.innerHTML = `
+    <div class="modal-top">
+      <div>
+        <h2>${b.name}</h2>
+        <p class="role">${b.position} · <span class="group-tag" style="background:${g.color}">${g.label}</span></p>
+      </div>
+      <button class="modal-close" aria-label="Close">&times;</button>
+    </div>
+    <div class="actions">
+      ${linkBtn(b.website, 'Visit website')}
+      ${linkBtn(b.instagram, 'Open Instagram')}
+    </div>
+    <dl>
+      <dt>Founded</dt><dd>${b.founded}</dd>
+      <dt>Audience</dt><dd>${b.audience}</dd>
+      <dt>Offering</dt><dd>${b.offering}</dd>
+      <dt>Unstitched</dt><dd>PKR ${b.unstitched}</dd>
+      <dt>RTW</dt><dd>PKR ${b.rtw}</dd>
+      <dt>Premium</dt><dd>PKR ${b.premium}</dd>
+    </dl>
+    <div class="block"><h4>Products</h4><p>${b.products}</p></div>
+    <div class="block"><h4>Fabrics</h4><p>${b.fabrics}</p></div>
+    <div class="block"><h4>Style</h4><p>${b.style}</p></div>
+    <div class="block"><h4>Strengths</h4><p>${b.strengths}</p></div>
+    <div class="block"><h4>Weaknesses</h4><p>${b.weaknesses}</p></div>
+    <div class="block"><h4>Gap</h4><p>${b.gap}</p></div>
+    <div class="block"><h4>Lesson</h4><p>${b.lesson}</p></div>
+  `;
+  overlay.setAttribute('data-open', 'true');
+  document.body.style.overflow = 'hidden';
+  modalContent.querySelector('.modal-close').addEventListener('click', closeModal);
+}
+
+function closeModal(){
+  overlay.setAttribute('data-open', 'false');
+  document.body.style.overflow = '';
+}
+
+overlay.addEventListener('click', (e) => {
+  if(e.target === overlay) closeModal();
+});
+document.addEventListener('keydown', (e) => {
+  if(e.key === 'Escape') closeModal();
+});
+
+// Nav
+const navBtns = document.querySelectorAll('.topnav button');
+const views = {
+  brands: document.getElementById('view-brands'),
+  compare: document.getElementById('view-compare')
+};
+navBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    navBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    Object.entries(views).forEach(([key, el]) => {
+      el.hidden = key !== btn.dataset.nav;
+    });
+  });
+});
+
+renderFilters();
+renderGrid();
+renderCompare();
+</script>
+</body>
+</html>
